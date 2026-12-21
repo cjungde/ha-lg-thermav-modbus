@@ -1,3 +1,6 @@
+> **⚠️ This repository is archived and no longer maintained.**
+> The integration lives on as [**lg-heatpump/lg_heatpump**](https://github.com/lg-heatpump/lg_heatpump), the community integration for LG Therma V heat pumps. Please use and report issues there.
+
 # LG ThermaV R290 — Home Assistant Integration
 
 <p align="center"><img src="https://raw.githubusercontent.com/cjungde/ha-lg-thermav-modbus/main/custom_components/lg_thermav_r290/brand/icon.png" alt="LG ThermaV R290" width="128"></p>
