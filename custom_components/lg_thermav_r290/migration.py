@@ -70,8 +70,6 @@ MAPPING: dict[tuple[str, str], str] = {
     ("sensor", "high_pressure"): "refrigerant_high_pressure",
     ("sensor", "inlet_temp"): "water_inlet_temperature",
     ("sensor", "low_pressure"): "refrigerant_low_pressure",
-    ("sensor", "odu_operation_cycle"): "odu_operation_cycle",
-    ("sensor", "optional_registers"): "optional_registers",
     ("sensor", "outlet_temp"): "water_outlet_temperature",
     ("sensor", "outside_temp"): "outdoor_temperature",
     ("sensor", "room_air_temp_circuit1"): "room_air_temperature_circuit_1",

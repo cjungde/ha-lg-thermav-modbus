@@ -24,7 +24,18 @@ entity; the old history stays under the ID, which is what you want.
 Not handed over, because LG Heat Pump offers them differently or not at all:
 circuit and hot water setpoints and the hot water switch (now `climate` and
 `water_heater`), the two selects (other options), thermal power, oil return pulse
-entities (now device triggers), energy state entities, emergency stop.
+entities (now device triggers), energy state entities, emergency stop, the
+outdoor unit operation cycle (now a text instead of a number) and the optional
+registers count.
+
+Handed over, but behaving differently:
+
+- flow rate reads 0 while the water pump is off,
+- water pressure reads "unknown" instead of 0,
+- max compressor modulation accepts 40–100 % only, "0 = no limit" cannot be set.
+
+Home Assistant may also log "Cannot rename statistic_id" errors during the
+migration, for the same reason as the history warning above.
 
 <p align="center"><img src="https://raw.githubusercontent.com/cjungde/ha-lg-thermav-modbus/main/custom_components/lg_thermav_r290/brand/icon.png" alt="LG ThermaV R290" width="128"></p>
 
