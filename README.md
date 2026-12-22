@@ -1,41 +1,51 @@
-> **⚠️ This repository is archived and no longer maintained.**
-> The integration lives on as [**lg-heatpump/lg_heatpump**](https://github.com/lg-heatpump/lg_heatpump), the community integration for LG Therma V heat pumps. Please use and report issues there.
-
 # LG ThermaV R290 — Home Assistant Integration
 
-## Moving to LG Heat Pump
+> **⚠️ This integration is no longer developed.** No new features, no fixes.
+> Its successor is [**LG Heat Pump**](https://github.com/lg-heatpump/lg_heatpump), the community integration for LG Therma V heat pumps. Please use it and report issues there.
 
-This version can hand your entity IDs over to
-[LG Heat Pump](https://github.com/lg-heatpump/lg_heatpump), so history, statistics,
-automations and dashboards continue. No file access is needed. It assumes Modbus TCP.
+## Move to LG Heat Pump and keep your history
 
-1. Create a backup. It is the only way back.
-2. Install **LG Heat Pump** from the Marketplace (HACS on older versions) and restart.
-3. Add it with the same host, port and unit ID. **Keep LG ThermaV R290 enabled.**
-4. **Developer tools → Actions → `lg_thermav_r290.migrate_to_lg_heatpump`**, run it
-   without `confirm` and read the response: what gets renamed, what gets enabled,
-   and what has no counterpart.
-5. Run it again with `confirm: true`. It disables LG ThermaV R290. Do not enable it
+Version **v1.4.0b1** (beta) can hand your entity IDs over to LG Heat Pump, so
+history, statistics, automations and dashboards continue. Everything happens in
+the Home Assistant interface, no file access is needed.
+
+**You need** Home Assistant 2026.10 or newer and a Modbus TCP connection.
+
+1. **Create a backup.** It is the only way back.
+2. Get v1.4.0b1: in the Marketplace (HACS on older versions) open
+   **LG ThermaV R290** → **⋮** → **Redownload** → **Need a different version?** →
+   `v1.4.0b1`. Restart Home Assistant.
+3. Install **LG Heat Pump** from the Marketplace and restart.
+4. Add it under **Settings → Devices & services** with the same host, port and unit
+   ID. **Keep LG ThermaV R290 enabled** and check that the new values look right.
+5. **Developer tools → Actions → `lg_thermav_r290.migrate_to_lg_heatpump`**, run it
+   **without** `confirm` and read the response: what gets renamed, what gets
+   enabled, and what has no counterpart.
+6. Run it again with `confirm: true`. It disables LG ThermaV R290. Do not enable it
    again.
+7. Check your automations and dashboards for the entities listed below.
 
-Home Assistant may log "Cannot migrate history … already in use" for each renamed
-entity; the old history stays under the ID, which is what you want.
+**Not handed over**, because LG Heat Pump offers them differently or not at all:
 
-Not handed over, because LG Heat Pump offers them differently or not at all:
-circuit and hot water setpoints and the hot water switch (now `climate` and
-`water_heater`), the two selects (other options), thermal power, oil return pulse
-entities (now device triggers), energy state entities, emergency stop, the
-outdoor unit operation cycle (now a text instead of a number) and the optional
-registers count.
+- circuit and hot water setpoints and the hot water switch: now `climate` and `water_heater`,
+- operation mode and control method: selects with other options,
+- oil return pulse: now device triggers instead of entities,
+- thermal power, energy state entities, emergency stop,
+- outdoor unit operation cycle (now a text instead of a number), optional register count.
 
-Handed over, but behaving differently:
+**Handed over, but behaving differently:**
 
 - flow rate reads 0 while the water pump is off,
 - water pressure reads "unknown" instead of 0,
 - max compressor modulation accepts 40–100 % only, "0 = no limit" cannot be set.
 
-Home Assistant may also log "Cannot rename statistic_id" errors during the
-migration, for the same reason as the history warning above.
+"Cannot migrate history" warnings and "Cannot rename statistic_id" errors in the
+log during the migration are expected: the old history stays under the ID, which
+is what you want.
+
+---
+
+The rest of this page describes the old integration.
 
 <p align="center"><img src="https://raw.githubusercontent.com/cjungde/ha-lg-thermav-modbus/main/custom_components/lg_thermav_r290/brand/icon.png" alt="LG ThermaV R290" width="128"></p>
 
