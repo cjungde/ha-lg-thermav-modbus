@@ -1,6 +1,9 @@
 {
   "domain": "lg_thermav_r290",
   "name": "LG ThermaV R290",
+  "after_dependencies": [
+    "recorder"
+  ],
   "codeowners": [
     "@cjungde"
   ],

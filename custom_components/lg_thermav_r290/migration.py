@@ -13,6 +13,9 @@ from __future__ import annotations
 
 from typing import Any
 
+from homeassistant.components.recorder.statistics import (
+    async_update_statistics_metadata,
+)
 from homeassistant.config_entries import (
     ConfigEntry,
     ConfigEntryDisabler,
@@ -84,6 +87,24 @@ MAPPING: dict[tuple[str, str], str] = {
     ("switch", "power_limit_enable"): "power_limit_enable",
     ("switch", "silent_mode"): "silent_mode",
 }
+
+
+def _keep_statistics(
+    hass: HomeAssistant, source: er.RegistryEntry, successor: er.RegistryEntry
+) -> None:
+    """Carry long-term statistics over a unit that is only spelled differently.
+
+    This integration reported the flow rate in "l/min", the successor uses Home
+    Assistant's "L/min". Left alone, statistics for the ID would stop there.
+    """
+    before, after = source.unit_of_measurement, successor.unit_of_measurement
+    if (before, after) == ("l/min", "L/min") and "recorder" in hass.config.components:
+        async_update_statistics_metadata(
+            hass,
+            source.entity_id,
+            new_unit_class="volume_flow_rate",
+            new_unit_of_measurement=after,
+        )
 
 
 def _endpoint(entry: ConfigEntry, unit_key: str) -> tuple[str, int, int]:
@@ -181,6 +202,7 @@ async def _async_migrate(call: ServiceCall) -> ServiceResponse:
 
     # No await from here on: the registry never shows a half finished handover.
     for source, successor in pairs:
+        _keep_statistics(hass, source, successor)
         registry.async_remove(source.entity_id)
         changes: dict[str, Any] = {"new_entity_id": source.entity_id}
         if source.entity_id in enable:

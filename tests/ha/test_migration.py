@@ -7,6 +7,8 @@ from a directory that holds both integrations and lg_heatpump's test fixtures
 
 from __future__ import annotations
 
+from unittest.mock import patch
+
 import pytest
 
 pytest.importorskip("pytest_homeassistant_custom_component")
@@ -130,3 +132,24 @@ async def test_a_different_address_is_refused(
     with pytest.raises(ServiceValidationError):
         await _call(hass, confirm=True)
     assert old.disabled_by is None
+
+
+async def test_the_flow_rate_statistics_keep_counting(
+    hass, patched_connection, mock_config_entry
+):
+    """Only the spelling of the unit differs; statistics must not stop at it."""
+    await _setup_both(hass, mock_config_entry)
+    hass.config.components.add("recorder")
+    target = (
+        "custom_components.lg_thermav_r290.migration.async_update_statistics_metadata"
+    )
+
+    with patch(target) as update:
+        await _call(hass, confirm=True)
+
+    update.assert_called_once_with(
+        hass,
+        "sensor.lg_thermav_r290_flow_rate",
+        new_unit_class="volume_flow_rate",
+        new_unit_of_measurement="L/min",
+    )
