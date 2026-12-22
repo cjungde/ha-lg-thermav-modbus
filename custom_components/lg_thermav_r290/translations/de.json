@@ -68,5 +68,28 @@
       "flush_pulse_imminent": "Vor Spülpuls",
       "flush_pulse_finished": "Nach Spülpuls"
     }
+  },
+  "services": {
+    "migrate_to_lg_heatpump": {
+      "name": "Zu LG Heat Pump umziehen",
+      "description": "Übergibt die Entitäts-IDs dieser Integration an LG Heat Pump, damit Verlauf, Automationen und Dashboards weiterlaufen. Ohne Bestätigen wird nur angezeigt, was passieren würde. Vorher ein Backup erstellen.",
+      "fields": {
+        "confirm": {
+          "name": "Bestätigen",
+          "description": "Ausführen. Deaktiviert LG ThermaV R290 und lässt sich nur über ein Backup zurücknehmen."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_successor": {
+      "message": "Kein LG-Heat-Pump-Eintrag mit gleichem Host, Port und gleicher Unit-ID gefunden. Zuerst hinzufügen und LG ThermaV R290 aktiviert lassen."
+    },
+    "several_heat_pumps": {
+      "message": "Mehr als eine Wärmepumpe passt. Die Einträge deaktivieren, die jetzt nicht umziehen sollen, und erneut ausführen."
+    },
+    "successor_not_loaded": {
+      "message": "Der LG-Heat-Pump-Eintrag ist nicht geladen. Prüfen, ob er läuft, dann erneut ausführen."
+    }
   }
 }

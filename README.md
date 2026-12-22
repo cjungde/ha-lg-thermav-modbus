@@ -3,6 +3,29 @@
 
 # LG ThermaV R290 — Home Assistant Integration
 
+## Moving to LG Heat Pump
+
+This version can hand your entity IDs over to
+[LG Heat Pump](https://github.com/lg-heatpump/lg_heatpump), so history, statistics,
+automations and dashboards continue. No file access is needed. It assumes Modbus TCP.
+
+1. Create a backup. It is the only way back.
+2. Install **LG Heat Pump** from the Marketplace (HACS on older versions) and restart.
+3. Add it with the same host, port and unit ID. **Keep LG ThermaV R290 enabled.**
+4. **Developer tools → Actions → `lg_thermav_r290.migrate_to_lg_heatpump`**, run it
+   without `confirm` and read the response: what gets renamed, what gets enabled,
+   and what has no counterpart.
+5. Run it again with `confirm: true`. It disables LG ThermaV R290. Do not enable it
+   again.
+
+Home Assistant may log "Cannot migrate history … already in use" for each renamed
+entity; the old history stays under the ID, which is what you want.
+
+Not handed over, because LG Heat Pump offers them differently or not at all:
+circuit and hot water setpoints and the hot water switch (now `climate` and
+`water_heater`), the two selects (other options), thermal power, oil return pulse
+entities (now device triggers), energy state entities, emergency stop.
+
 <p align="center"><img src="https://raw.githubusercontent.com/cjungde/ha-lg-thermav-modbus/main/custom_components/lg_thermav_r290/brand/icon.png" alt="LG ThermaV R290" width="128"></p>
 
 HACS custom integration for the LG ThermaV R290 heat pump via Modbus TCP or RTU.

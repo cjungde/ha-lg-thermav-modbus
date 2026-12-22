@@ -66,5 +66,28 @@
       "flush_pulse_imminent": "Before a flush pulse",
       "flush_pulse_finished": "After a flush pulse"
     }
+  },
+  "services": {
+    "migrate_to_lg_heatpump": {
+      "name": "Migrate to LG Heat Pump",
+      "description": "Hands the entity IDs of this integration over to LG Heat Pump, so history, automations and dashboards continue. Without confirm it only shows what would happen. Make a backup first.",
+      "fields": {
+        "confirm": {
+          "name": "Confirm",
+          "description": "Carry it out. This disables LG ThermaV R290 and can only be undone with a backup."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_successor": {
+      "message": "No LG Heat Pump entry for the same host, port and unit ID was found. Add it first and keep LG ThermaV R290 enabled."
+    },
+    "several_heat_pumps": {
+      "message": "More than one heat pump matches. Disable the entries you do not want to migrate now and try again."
+    },
+    "successor_not_loaded": {
+      "message": "The LG Heat Pump entry is not loaded. Check that it works, then try again."
+    }
   }
 }
